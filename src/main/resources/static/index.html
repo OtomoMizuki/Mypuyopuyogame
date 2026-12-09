@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11142b">
+    <title>ぷよぷよ | Puyo Pop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/game.js" defer></script>
+</head>
+<body>
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Puyo Pop ホーム">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>puyo<span class="brand-accent">pop</span></span>
+            </a>
+            <div class="topbar-note"><span class="live-dot"></span> PUZZLE GAME <span class="note-divider">/</span> CANVAS EDITION</div>
+            <button class="icon-button" id="sound-button" type="button" aria-label="サウンドをオフにする (M)" title="BGMと効果音を切り替え (M)">
+                <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+                <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></svg>
+            </button>
+        </header>
+
+        <section class="intro">
+            <div class="eyebrow"><span>01</span> CLASSIC MODE</div>
+            <h1>つなげて、消して、<span>連鎖！</span></h1>
+            <p>同じ色のぷよを4つ以上つなげて消そう。連鎖をつなげてハイスコアを目指そう！</p>
+        </section>
+
+        <section class="game-layout" aria-label="ぷよぷよゲーム">
+            <div class="game-card">
+                <div class="board-topline">
+                    <span><span class="board-status-dot"></span> GAME FIELD</span>
+                    <span class="board-size">6 × 12</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="game-canvas" aria-label="ぷよぷよのゲーム盤面。矢印キーで移動、上矢印で右回転、Zキーで左回転、スペースで落下、Qキーで終了、Mキーでミュート切り替え"></canvas>
+                    <div class="touch-controls" aria-label="タッチ操作">
+                        <button type="button" data-action="left" aria-label="左へ">←</button>
+                        <button type="button" data-action="rotate-left" aria-label="左回転">↺</button>
+                        <button type="button" data-action="rotate" aria-label="右回転">↻</button>
+                        <button type="button" data-action="right" aria-label="右へ">→</button>
+                        <button type="button" data-action="down" aria-label="下へ">↓</button>
+                        <button type="button" data-action="drop" aria-label="一気に落とす">⤓</button>
+                    </div>
+                </div>
+                <div class="board-footer">
+                    <span><span class="keyboard-key">↑ / Z</span> ROTATE</span>
+                    <span><span class="keyboard-key">SPACE</span> HARD DROP</span>
+                    <span><span class="keyboard-key">P</span> PAUSE</span>
+                    <span><span class="keyboard-key">Q</span> END</span>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="stat-card score-card">
+                    <div class="card-label">YOUR SCORE <span class="label-sparkle">✳</span></div>
+                    <div class="score-number" id="score">000000</div>
+                    <div class="score-divider"></div>
+                    <div class="best-line"><span>BEST SCORE</span><strong id="best-score">000000</strong></div>
+                </div>
+
+                <div class="stat-card next-card">
+                    <div class="card-label">NEXT PUYO <span class="next-indicator">● ●</span></div>
+                    <canvas id="next-canvas" aria-label="次に落ちてくるぷよ"></canvas>
+                    <div class="next-caption">GET READY!</div>
+                </div>
+
+                <div class="stat-card chain-card">
+                    <div class="chain-icon" aria-hidden="true">✦</div>
+                    <div><div class="card-label">CHAIN</div><div class="chain-value" id="chain">—</div></div>
+                    <div class="chain-caption">連鎖をつなげよう</div>
+                </div>
+
+                <button class="primary-button" id="start-button" type="button">
+                    <span class="play-icon" aria-hidden="true">▶</span>
+                    <span id="start-label">ゲームスタート</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+                <button class="secondary-button" id="pause-button" type="button" disabled>
+                    <span id="pause-label">一時停止</span><span class="pause-shortcut">P</span>
+                </button>
+            </aside>
+        </section>
+
+        <section class="how-to-play">
+            <div class="how-heading"><span class="how-icon">?</span><span>HOW TO PLAY</span></div>
+            <div class="control-list">
+                <div class="control-item"><span class="key-cluster"><kbd>←</kbd><kbd>→</kbd></span><span>左右に移動</span></div>
+                <div class="control-item"><span class="key-cluster"><kbd>↑</kbd><kbd>Z</kbd></span><span>右 / 左に回転</span></div>
+                <div class="control-item"><kbd class="wide-key">SPACE</kbd><span>一気に落とす</span></div>
+                <div class="control-item"><kbd class="single-key">↓</kbd><span>早く落とす</span></div>
+                <div class="control-item"><kbd class="single-key">Q</kbd><span>ゲーム終了</span></div>
+                <div class="control-item"><kbd class="single-key">M</kbd><span>ミュート切り替え</span></div>
+            </div>
+        </section>
+
+        <footer><span>BUILT WITH SPRING BOOT &amp; HTML CANVAS</span><span>GOOD LUCK &amp; HAVE FUN <span class="footer-heart">♥</span></span></footer>
+    </main>
+</body>
+</html>
